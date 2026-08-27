@@ -1,0 +1,59 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id               String              @id @default(cuid())
+  name             String              @default("")
+  email            String              @unique
+  password         String
+  rating           Int                 @default(1200)
+  rankedMatches    Int                 @default(0)
+  wins             Int                 @default(0)
+  losses           Int                 @default(0)
+  draws            Int                 @default(0)
+  matchesAsA       Match[]             @relation("PlayerAMatches")
+  matchesAsB       Match[]             @relation("PlayerBMatches")
+  questionProgress UserQuestionScore[]
+}
+
+model Match {
+  id                  String   @id @default(cuid())
+  questionId          String
+  playerAId           String
+  playerBId           String
+  playerAScore        Int
+  playerBScore        Int
+  ranked              Boolean  @default(false)
+  playerARatingBefore Int      @default(0)
+  playerBRatingBefore Int      @default(0)
+  playerARatingAfter  Int      @default(0)
+  playerBRatingAfter  Int      @default(0)
+  ratingChangeA       Int      @default(0)
+  ratingChangeB       Int      @default(0)
+  winner              String
+  createdAt           DateTime @default(now())
+  playerA             User     @relation("PlayerAMatches", fields: [playerAId], references: [id])
+  playerB             User     @relation("PlayerBMatches", fields: [playerBId], references: [id])
+}
+
+model UserQuestionScore {
+  id         String   @id @default(cuid())
+  userId     String
+  questionId String
+  score      Int      @default(0)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+  user       User     @relation(fields: [userId], references: [id])
+
+  @@unique([userId, questionId])
+}
+
+// model Room {
+//   id        String   @id @default(cuid())
+//   createdAt DateTime @default(now())
+// }
