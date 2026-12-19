@@ -1,5 +1,31 @@
 const MARKS_PER_TEST = 20;
 
+const QUESTION_TOPICS = {
+  "sum-two-integers": "Math",
+  "reverse-string": "Strings",
+  "palindrome-check": "Strings",
+  "max-of-three": "Arrays",
+  "factorial-number": "Math",
+  "fibonacci-number": "Dynamic Programming",
+  "count-vowels": "Strings",
+  "sort-three-numbers": "Sorting",
+  "sum-of-array": "Arrays",
+  "gcd-two-numbers": "Math",
+  "count-even-numbers": "Arrays",
+  "count-words": "Strings",
+  "second-largest": "Arrays",
+  "is-prime": "Math",
+  "binary-search": "Binary Search",
+  "two-sum": "Arrays",
+  "missing-number": "Arrays",
+  "power-of-two": "Bit Manipulation",
+  "anagram-check": "Strings",
+  "matrix-diagonal-sum": "Matrices",
+  "longest-word": "Strings",
+  "merge-sorted-arrays": "Sorting",
+  "count-set-bits": "Bit Manipulation"
+};
+
 const LANGUAGE_OPTIONS = {
   cpp: {
     key: "cpp",
@@ -327,6 +353,136 @@ const QUESTION_BANK = [
       cpp: `#include <iostream>\nusing namespace std;\n\nint main() {\n  int n;\n  cin >> n;\n\n  // Write your solution below.\n\n  return 0;\n}\n`,
       java: `import java.util.*;\n\npublic class Main {\n  public static void main(String[] args) {\n    Scanner scanner = new Scanner(System.in);\n    int n = scanner.nextInt();\n\n    // Write your solution below.\n  }\n}\n`
     }
+  },
+  {
+    id: "is-prime",
+    title: "Prime Number Check",
+    difficulty: "Easy",
+    description: "Read an integer n and print true if it is prime, otherwise print false. Values may range from 0 to 1,000,000.",
+    examples: [{ input: "7", output: "true" }, { input: "12", output: "false" }],
+    visibleTests: [{ input: "2", output: "true" }, { input: "1", output: "false" }],
+    hiddenTests: [{ input: "0", output: "false" }, { input: "97", output: "true" }, { input: "100", output: "false" }],
+    starterCode: {
+      cpp: `#include <iostream>\nusing namespace std;\n\nint main() {\n  int n;\n  cin >> n;\n\n  // Write your solution below.\n\n  return 0;\n}\n`,
+      java: `import java.util.*;\n\npublic class Main {\n  public static void main(String[] args) {\n    Scanner scanner = new Scanner(System.in);\n    int n = scanner.nextInt();\n\n    // Write your solution below.\n  }\n}\n`
+    }
+  },
+  {
+    id: "binary-search",
+    title: "Binary Search",
+    difficulty: "Medium",
+    description: "Read n, then n ascending integers, then a target. Print its zero-based index, or -1 if the target is absent.",
+    examples: [{ input: "5\n1 3 5 7 9\n7", output: "3" }, { input: "3\n2 4 6\n5", output: "-1" }],
+    visibleTests: [{ input: "4\n1 4 8 10\n1", output: "0" }, { input: "6\n2 5 7 9 11 14\n14", output: "5" }],
+    hiddenTests: [{ input: "1\n3\n3", output: "0" }, { input: "5\n1 2 3 4 5\n0", output: "-1" }, { input: "5\n1 2 3 4 5\n3", output: "2" }],
+    starterCode: {
+      cpp: `#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n  int n;\n  cin >> n;\n  vector<int> values(n);\n  for (int &value : values) cin >> value;\n  int target;\n  cin >> target;\n\n  // Write your solution below.\n\n  return 0;\n}\n`,
+      java: `import java.util.*;\n\npublic class Main {\n  public static void main(String[] args) {\n    Scanner scanner = new Scanner(System.in);\n    int n = scanner.nextInt();\n    int[] values = new int[n];\n    for (int i = 0; i < n; i++) values[i] = scanner.nextInt();\n    int target = scanner.nextInt();\n\n    // Write your solution below.\n  }\n}\n`
+    }
+  },
+  {
+    id: "two-sum",
+    title: "Two Sum",
+    difficulty: "Easy",
+    description: "Read n, then n integers, then a target. Print the two distinct zero-based indices whose values sum to the target. Exactly one pair exists.",
+    examples: [{ input: "4\n2 7 11 15\n9", output: "0 1" }, { input: "3\n3 2 4\n6", output: "1 2" }],
+    visibleTests: [{ input: "4\n1 5 3 8\n11", output: "2 3" }, { input: "5\n4 6 1 9 2\n8", output: "0 1" }],
+    hiddenTests: [{ input: "2\n0 5\n5", output: "0 1" }, { input: "4\n-2 7 3 9\n5", output: "0 2" }, { input: "3\n10 20 30\n50", output: "1 2" }],
+    starterCode: {
+      cpp: `#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n  int n;\n  cin >> n;\n  vector<int> values(n);\n  for (int &value : values) cin >> value;\n  int target;\n  cin >> target;\n\n  // Write your solution below.\n\n  return 0;\n}\n`,
+      java: `import java.util.*;\n\npublic class Main {\n  public static void main(String[] args) {\n    Scanner scanner = new Scanner(System.in);\n    int n = scanner.nextInt();\n    int[] values = new int[n];\n    for (int i = 0; i < n; i++) values[i] = scanner.nextInt();\n    int target = scanner.nextInt();\n\n    // Write your solution below.\n  }\n}\n`
+    }
+  },
+  {
+    id: "missing-number",
+    title: "Missing Number",
+    difficulty: "Easy",
+    description: "Read n followed by n distinct integers from the range 0 to n. Print the one number missing from the range.",
+    examples: [{ input: "3\n3 0 1", output: "2" }, { input: "2\n0 1", output: "2" }],
+    visibleTests: [{ input: "4\n0 1 3 4", output: "2" }, { input: "5\n5 2 3 1 0", output: "4" }],
+    hiddenTests: [{ input: "1\n0", output: "1" }, { input: "3\n1 2 3", output: "0" }, { input: "6\n6 4 2 3 5 0", output: "1" }],
+    starterCode: {
+      cpp: `#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n  int n;\n  cin >> n;\n  vector<int> values(n);\n  for (int &value : values) cin >> value;\n\n  // Write your solution below.\n\n  return 0;\n}\n`,
+      java: `import java.util.*;\n\npublic class Main {\n  public static void main(String[] args) {\n    Scanner scanner = new Scanner(System.in);\n    int n = scanner.nextInt();\n    int[] values = new int[n];\n    for (int i = 0; i < n; i++) values[i] = scanner.nextInt();\n\n    // Write your solution below.\n  }\n}\n`
+    }
+  },
+  {
+    id: "power-of-two",
+    title: "Power Of Two",
+    difficulty: "Easy",
+    description: "Read an integer n and print true if it is a positive power of two, otherwise print false.",
+    examples: [{ input: "16", output: "true" }, { input: "18", output: "false" }],
+    visibleTests: [{ input: "1", output: "true" }, { input: "0", output: "false" }],
+    hiddenTests: [{ input: "-8", output: "false" }, { input: "1024", output: "true" }, { input: "1023", output: "false" }],
+    starterCode: {
+      cpp: `#include <iostream>\nusing namespace std;\n\nint main() {\n  long long n;\n  cin >> n;\n\n  // Write your solution below.\n\n  return 0;\n}\n`,
+      java: `import java.util.*;\n\npublic class Main {\n  public static void main(String[] args) {\n    Scanner scanner = new Scanner(System.in);\n    long n = scanner.nextLong();\n\n    // Write your solution below.\n  }\n}\n`
+    }
+  },
+  {
+    id: "anagram-check",
+    title: "Anagram Check",
+    difficulty: "Easy",
+    description: "Read two lowercase words on separate lines. Print true if they contain the same letters with the same frequencies, otherwise print false.",
+    examples: [{ input: "listen\nsilent", output: "true" }, { input: "rat\ncar", output: "false" }],
+    visibleTests: [{ input: "dusty\nstudy", output: "true" }, { input: "hello\nworld", output: "false" }],
+    hiddenTests: [{ input: "a\na", output: "true" }, { input: "aab\nabb", output: "false" }, { input: "triangle\nintegral", output: "true" }],
+    starterCode: {
+      cpp: `#include <algorithm>\n#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n  string a, b;\n  getline(cin, a);\n  getline(cin, b);\n\n  // Write your solution below.\n\n  return 0;\n}\n`,
+      java: `import java.util.*;\n\npublic class Main {\n  public static void main(String[] args) {\n    Scanner scanner = new Scanner(System.in);\n    String a = scanner.nextLine();\n    String b = scanner.nextLine();\n\n    // Write your solution below.\n  }\n}\n`
+    }
+  },
+  {
+    id: "matrix-diagonal-sum",
+    title: "Matrix Diagonal Sum",
+    difficulty: "Easy",
+    description: "Read n and an n by n matrix of integers. Print the sum of its main diagonal.",
+    examples: [{ input: "3\n1 2 3\n4 5 6\n7 8 9", output: "15" }, { input: "2\n-1 3\n4 8", output: "7" }],
+    visibleTests: [{ input: "1\n42", output: "42" }, { input: "2\n1 2\n3 4", output: "5" }],
+    hiddenTests: [{ input: "3\n0 1 2\n3 4 5\n6 7 8", output: "12" }, { input: "2\n-5 9\n8 -2", output: "-7" }, { input: "4\n1 0 0 0\n0 2 0 0\n0 0 3 0\n0 0 0 4", output: "10" }],
+    starterCode: {
+      cpp: `#include <iostream>\nusing namespace std;\n\nint main() {\n  int n;\n  cin >> n;\n  int matrix[100][100];\n  for (int i = 0; i < n; i++)\n    for (int j = 0; j < n; j++) cin >> matrix[i][j];\n\n  // Write your solution below.\n\n  return 0;\n}\n`,
+      java: `import java.util.*;\n\npublic class Main {\n  public static void main(String[] args) {\n    Scanner scanner = new Scanner(System.in);\n    int n = scanner.nextInt();\n    int[][] matrix = new int[n][n];\n    for (int i = 0; i < n; i++)\n      for (int j = 0; j < n; j++) matrix[i][j] = scanner.nextInt();\n\n    // Write your solution below.\n  }\n}\n`
+    }
+  },
+  {
+    id: "longest-word",
+    title: "Longest Word",
+    difficulty: "Easy",
+    description: "Read a line of words separated by spaces and print the longest word. If multiple words tie, print the first one.",
+    examples: [{ input: "PairCode builds skills", output: "PairCode" }, { input: "one three six", output: "three" }],
+    visibleTests: [{ input: "algorithm practice daily", output: "algorithm" }, { input: "red blue", output: "red" }],
+    hiddenTests: [{ input: "single", output: "single" }, { input: "a bb ccc bb", output: "ccc" }, { input: "first second", output: "first" }],
+    starterCode: {
+      cpp: `#include <iostream>\n#include <sstream>\n#include <string>\nusing namespace std;\n\nint main() {\n  string line;\n  getline(cin, line);\n\n  // Write your solution below.\n\n  return 0;\n}\n`,
+      java: `import java.util.*;\n\npublic class Main {\n  public static void main(String[] args) {\n    Scanner scanner = new Scanner(System.in);\n    String line = scanner.nextLine();\n\n    // Write your solution below.\n  }\n}\n`
+    }
+  },
+  {
+    id: "merge-sorted-arrays",
+    title: "Merge Sorted Arrays",
+    difficulty: "Medium",
+    description: "Read n, m, then two ascending arrays of those lengths. Print all values in ascending order, separated by spaces.",
+    examples: [{ input: "3 3\n1 3 5\n2 4 6", output: "1 2 3 4 5 6" }, { input: "2 2\n-2 4\n0 3", output: "-2 0 3 4" }],
+    visibleTests: [{ input: "1 3\n7\n1 5 9", output: "1 5 7 9" }, { input: "2 1\n1 2\n3", output: "1 2 3" }],
+    hiddenTests: [{ input: "0 2\n\n4 8", output: "4 8" }, { input: "3 3\n1 1 5\n1 2 2", output: "1 1 1 2 2 5" }, { input: "2 2\n-5 -1\n-4 0", output: "-5 -4 -1 0" }],
+    starterCode: {
+      cpp: `#include <algorithm>\n#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n  int n, m;\n  cin >> n >> m;\n  vector<int> a(n), b(m);\n  for (int &value : a) cin >> value;\n  for (int &value : b) cin >> value;\n\n  // Write your solution below.\n\n  return 0;\n}\n`,
+      java: `import java.util.*;\n\npublic class Main {\n  public static void main(String[] args) {\n    Scanner scanner = new Scanner(System.in);\n    int n = scanner.nextInt(), m = scanner.nextInt();\n    int[] a = new int[n], b = new int[m];\n    for (int i = 0; i < n; i++) a[i] = scanner.nextInt();\n    for (int i = 0; i < m; i++) b[i] = scanner.nextInt();\n\n    // Write your solution below.\n  }\n}\n`
+    }
+  },
+  {
+    id: "count-set-bits",
+    title: "Count Set Bits",
+    difficulty: "Easy",
+    description: "Read a non-negative integer n and print the number of 1 bits in its binary representation.",
+    examples: [{ input: "11", output: "3" }, { input: "8", output: "1" }],
+    visibleTests: [{ input: "0", output: "0" }, { input: "15", output: "4" }],
+    hiddenTests: [{ input: "1", output: "1" }, { input: "1023", output: "10" }, { input: "256", output: "1" }],
+    starterCode: {
+      cpp: `#include <iostream>\nusing namespace std;\n\nint main() {\n  unsigned int n;\n  cin >> n;\n\n  // Write your solution below.\n\n  return 0;\n}\n`,
+      java: `import java.util.*;\n\npublic class Main {\n  public static void main(String[] args) {\n    Scanner scanner = new Scanner(System.in);\n    int n = scanner.nextInt();\n\n    // Write your solution below.\n  }\n}\n`
+    }
   }
 ];
 
@@ -335,6 +491,7 @@ function serializeQuestion(question) {
     id: question.id,
     title: question.title,
     difficulty: question.difficulty,
+    topic: QUESTION_TOPICS[question.id] ?? "General",
     description: question.description,
     examples: question.examples,
     visibleTests: question.visibleTests,
@@ -354,7 +511,8 @@ function getQuestionList() {
   return QUESTION_BANK.map((question) => ({
     id: question.id,
     title: question.title,
-    difficulty: question.difficulty
+    difficulty: question.difficulty,
+    topic: QUESTION_TOPICS[question.id] ?? "General"
   }));
 }
 
@@ -362,4 +520,9 @@ function getDefaultQuestion() {
   return QUESTION_BANK[0];
 }
 
-export { LANGUAGE_OPTIONS, MARKS_PER_TEST, getDefaultQuestion, getQuestionById, getQuestionList, serializeQuestion };
+function getDailyQuestion(date = new Date()) {
+  const dayNumber = Math.floor(Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate()) / 86400000);
+  return QUESTION_BANK[((dayNumber % QUESTION_BANK.length) + QUESTION_BANK.length) % QUESTION_BANK.length];
+}
+
+export { LANGUAGE_OPTIONS, MARKS_PER_TEST, getDailyQuestion, getDefaultQuestion, getQuestionById, getQuestionList, serializeQuestion };

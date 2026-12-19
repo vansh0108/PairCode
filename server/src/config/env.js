@@ -31,6 +31,17 @@ const env = {
   databaseUrl: process.env.DATABASE_URL,
   jwtSecret: process.env.JWT_SECRET,
   clientUrl: process.env.CLIENT_URL ?? "http://localhost:5173",
+  clientOrigins: [
+    process.env.CLIENT_URL ?? "http://localhost:5173",
+    ...(process.env.NODE_ENV === "production"
+      ? []
+      : [
+          "http://localhost:5173",
+          "http://localhost:5174",
+          "http://127.0.0.1:5173",
+          "http://127.0.0.1:5174"
+        ])
+  ],
   judge0Url: process.env.JUDGE0_URL ?? "https://ce.judge0.com",
   judge0ApiKey: process.env.JUDGE0_API_KEY ?? "",
   firebaseProjectId: process.env.FIREBASE_PROJECT_ID ?? ""

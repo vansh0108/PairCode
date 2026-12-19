@@ -1,10 +1,13 @@
 FROM node:20-alpine AS builder
 WORKDIR /app
 
-COPY package.json ./
+ARG VITE_API_URL=http://localhost:4000
+ENV VITE_API_URL=$VITE_API_URL
+
+COPY package.json package-lock.json ./
 COPY client/package.json ./client/package.json
 COPY server/package.json ./server/package.json
-RUN npm install
+RUN npm ci
 
 COPY client ./client
 WORKDIR /app/client

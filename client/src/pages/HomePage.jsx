@@ -402,6 +402,12 @@ function HomePage() {
               >
                 View dashboard
               </Link>
+              <Link
+                to="/sde-sheet"
+                className="inline-flex rounded-2xl border border-white/10 px-4 py-3 text-sm font-medium text-white transition hover:border-brand-500 hover:bg-white/5"
+              >
+                SDE Sheet
+              </Link>
             </div>
           ) : null}
         </section>

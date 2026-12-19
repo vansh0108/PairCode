@@ -139,7 +139,7 @@ Create `.env` in the project root. Use `.env.example` as the starting point.
 ```env
 DATABASE_URL=postgresql://postgres:postgres@localhost:5432/paircode
 JWT_SECRET=replace-with-a-strong-secret
-CLIENT_URL=http://localhost:5173
+CLIENT_URL=http://localhost:5174
 PORT=4000
 JUDGE0_URL=https://ce.judge0.com
 JUDGE0_API_KEY=
@@ -152,7 +152,7 @@ Backend variables:
 | --- | --- | --- |
 | `DATABASE_URL` | Yes | PostgreSQL connection string used by Prisma |
 | `JWT_SECRET` | Yes | Required by config, currently not used for issuing app JWTs |
-| `CLIENT_URL` | No | Allowed CORS origin, defaults to `http://localhost:5173` |
+| `CLIENT_URL` | No | Allowed CORS origin; local Vite supports ports `5173` and `5174` |
 | `PORT` | No | Backend port, defaults to `4000` |
 | `JUDGE0_URL` | No | Judge0 base URL, defaults to `https://ce.judge0.com` |
 | `JUDGE0_API_KEY` | No | Optional Judge0 auth token sent as `X-Auth-Token` |
@@ -213,7 +213,7 @@ npm run dev
 
 Default local URLs:
 
-- Frontend: `http://localhost:5173`
+- Frontend: `http://localhost:5174`
 - Backend: `http://localhost:4000`
 - Health check: `http://localhost:4000/health`
 
@@ -260,11 +260,13 @@ Services:
 | --- | --- | --- |
 | PostgreSQL | `paircode-postgres` | `5432` |
 | Backend | `paircode-backend` | `4000` |
-| Frontend | `paircode-frontend` | `5173` mapped to Nginx port `80` |
+| Frontend | `paircode-frontend` | `5174` mapped to Nginx port `80` |
+
+Compose waits for PostgreSQL to become healthy, applies the Prisma schema with `db push`, then starts the backend. The Compose database URL uses the Docker service name `postgres`; set `DOCKER_DATABASE_URL` to override it without inheriting a local `DATABASE_URL` from `.env`.
 
 The backend Dockerfile installs dependencies, copies Prisma and server files, generates Prisma Client, and starts `server/src/index.js`.
 
-The frontend Dockerfile builds the Vite app and serves `client/dist` through Nginx with SPA fallback.
+The frontend Dockerfile builds the Vite app and serves `client/dist` through Nginx with SPA fallback. Set the build argument `VITE_API_URL` when the browser should use a non-default backend URL.
 
 ## Database Schema
 

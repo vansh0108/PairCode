@@ -9,7 +9,7 @@ const server = http.createServer(app);
 
 const io = new SocketIOServer(server, {
   cors: {
-    origin: env.clientUrl,
+    origin: env.clientOrigins,
     methods: ["GET", "POST"]
   }
 });

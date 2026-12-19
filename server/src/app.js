@@ -7,12 +7,13 @@ import healthRouter from "./routes/health.routes.js";
 import leaderboardRouter from "./routes/leaderboard.routes.js";
 import matchmakingRouter from "./routes/matchmaking.routes.js";
 import progressRouter from "./routes/progress.routes.js";
+import questionsRouter from "./routes/questions.routes.js";
 
 const app = express();
 
 app.use(
   cors({
-    origin: env.clientUrl,
+    origin: env.clientOrigins,
     credentials: true
   })
 );
@@ -31,6 +32,7 @@ app.use("/admin", adminRouter);
 app.use("/leaderboard", leaderboardRouter);
 app.use("/matchmaking", matchmakingRouter);
 app.use("/progress", progressRouter);
+app.use("/questions", questionsRouter);
 
 app.use((error, _request, response, _next) => {
   const statusCode = error.statusCode ?? 500;

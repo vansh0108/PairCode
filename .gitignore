@@ -1,10 +1,30 @@
 node_modules
 dist
 coverage
+
+# Local environment and credentials
 .env
-.env.local
-.env.*.local
+.env.*
+!.env.example
+!.env.template
+*.pem
+*.key
+*.p12
+*.pfx
+serviceAccount*.json
+firebase-adminsdk*.json
+secrets/
+
+# Local database files and backups
+.pgdata/
+pgdata/
+*.dump
+*.backup
+
+# Runtime output and generated artifacts
+.logs/
+logs/
+*.log
 client/dist
 server/dist
 server/generated
-*.log
