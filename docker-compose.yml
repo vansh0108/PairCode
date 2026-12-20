@@ -1,35 +1,14 @@
 services:
-  postgres:
-    image: postgres:16-alpine
-    container_name: paircode-postgres
-    restart: unless-stopped
-    environment:
-      POSTGRES_DB: paircode
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: ${DOCKER_POSTGRES_PASSWORD:-postgres}
-    ports:
-      - "5432:5432"
-    volumes:
-      - postgres_data:/var/lib/postgresql/data
-    healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U postgres -d paircode"]
-      interval: 5s
-      timeout: 3s
-      retries: 10
-
   backend:
     build:
       context: .
       dockerfile: server/Dockerfile
     container_name: paircode-backend
     restart: unless-stopped
-    depends_on:
-      postgres:
-        condition: service_healthy
     environment:
-      DATABASE_URL: ${DOCKER_DATABASE_URL:-postgresql://postgres:${DOCKER_POSTGRES_PASSWORD:-postgres}@postgres:5432/paircode}
-      JWT_SECRET: ${JWT_SECRET:-change-me-in-production}
-      CLIENT_URL: ${DOCKER_CLIENT_URL:-http://localhost:5174}
+      DATABASE_URL: ${DATABASE_URL:?Set DATABASE_URL in .env}
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in .env}
+      CLIENT_URL: ${CLIENT_URL:-http://localhost:5174}
       PORT: 4000
     command: ["sh", "-c", "npx prisma db push --config ../prisma/prisma.config.js --schema ../prisma/schema.prisma && npm run start"]
     ports:
@@ -54,6 +33,3 @@ services:
         condition: service_healthy
     ports:
       - "5174:80"
-
-volumes:
-  postgres_data:

@@ -258,11 +258,10 @@ Services:
 
 | Service | Container | Port |
 | --- | --- | --- |
-| PostgreSQL | `paircode-postgres` | `5432` |
 | Backend | `paircode-backend` | `4000` |
 | Frontend | `paircode-frontend` | `5174` mapped to Nginx port `80` |
 
-Compose waits for PostgreSQL to become healthy, applies the Prisma schema with `db push`, then starts the backend. The Compose database URL uses the Docker service name `postgres`; set `DOCKER_DATABASE_URL` to override it without inheriting a local `DATABASE_URL` from `.env`.
+Compose starts only the backend and frontend containers. PostgreSQL stays outside Docker: for local Docker runs, set `DATABASE_URL` in the root `.env` to use `host.docker.internal` for your host PostgreSQL. For AWS deployment, replace it with the RDS connection URL. Compose applies the Prisma schema with `db push` before starting the backend.
 
 The backend Dockerfile installs dependencies, copies Prisma and server files, generates Prisma Client, and starts `server/src/index.js`.
 
